@@ -52,8 +52,8 @@ jobs:
           plist=ios/App/App/Info.plist
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" $plist 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" $plist
           echo "VERSION=$(node -p "require('./package.json').version || '1.0.0'")" >> "$GITHUB_ENV"
-          # the build number: the date and time (yyddd hhmm), so it only grows, whichever repository builds it
-          echo "BUILD=$(date -u +%y%j%H%M)" >> "$GITHUB_ENV"
+          # the build number: 1, 2, 3, how many times this repository has built for iOS (Apple asks only that it grows)
+          echo "BUILD=${{ github.run_number }}" >> "$GITHUB_ENV"
       - name: Build (unsigned)
         if: env.SIGN != '1'
         run: |
