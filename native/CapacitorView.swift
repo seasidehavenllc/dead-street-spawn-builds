@@ -32,6 +32,6 @@ public struct CapacitorView: UIViewControllerRepresentable {
 // SwiftUI asks its own view, not the one inside, whether the edges are the game's.
 struct GameGlass: ViewModifier {
     func body(content: Content) -> some View {
-        content.defersSystemGestures(on: .all).persistentSystemOverlays(.hidden)
+        content.statusBarHidden(true).defersSystemGestures(on: .all).persistentSystemOverlays(.hidden)
     }
 }
