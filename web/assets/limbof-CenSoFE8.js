@@ -1,0 +1,1 @@
+import"./rolldown-runtime-DJQ7bB_9.js";import{Bt as e,Mt as t}from"./hangs-Dwi6xXOV.js";var jointOf=n=>t.find(e=>e.bone===n)?.of??e(n);export{jointOf as t};

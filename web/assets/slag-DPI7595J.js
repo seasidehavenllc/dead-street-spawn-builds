@@ -1,0 +1,3 @@
+import{t as e}from"./box-CQx4i3ct.js";var t={born:`time`},n=336,r=26,i=`none`,a=`struct VertexOutput{at:vec3f,tone:vec3f}
+fn vertex(v:VertexInput,k:Thing,i:u32)->VertexOutput{var c:VertexOutput;let t=camera.time-slag_born(k);let h=hash(i,62u);let a=max(0.,sin(clamp(t-1.21,0.,.6)*5.23));var p=vec3f(f32(i%84u)*.24-10.,0.,select(-1.46,1.46,i>=84u))+v.at*vec3f(.21,.08,.12);c.tone=vec3f(4.,.12,.02);if(i>=168u){let height=a*(1.6+2.6*h.y);p=vec3f(h.x*20.-10.,height*.5,(h.z-.5)*2.6)+v.at*vec3f(.51,height,.49);c.tone=vec3f(5.,.35+1.7*h.w,.028);}c.at=toWorld(p,k);return c;}
+fn fragment(c:VertexOutput)->vec4f{return vec4f(c.tone,1.);}`;export{r as bounds,n as instances,e as mesh,i as pointerEvents,t as schema,a as shader};

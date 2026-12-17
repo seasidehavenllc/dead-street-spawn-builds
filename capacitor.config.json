@@ -1,0 +1,17 @@
+{
+  "appId": "com.skooby.deadstreet",
+  "appName": "Dead Street",
+  "webDir": "web",
+  "backgroundColor": "#000000",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DARK"
+    }
+  }
+}

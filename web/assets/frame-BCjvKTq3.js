@@ -1,0 +1,1 @@
+export{t as fittedFrame}from"./frame-MmkR90hk.js";

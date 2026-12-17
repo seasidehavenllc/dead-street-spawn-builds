@@ -1,0 +1,8 @@
+import"./rolldown-runtime-DJQ7bB_9.js";import{t as e}from"./sound-DuIgdDQm.js";var t={born:`time`},n=45,r=`none`,i=940;function boom(t){let{x:n,z:r}=t.at,i=t.at.space;spawn({at:[i,n,.08,r],size:[1,1,1],detonation:{born:time.now},ends:time.now+2.45,passable:!0}),spawn({at:[i,n,2,r],size:[4,2,4],color:[.9,.17,63],"light/lamp":{intensity:540,range:17},"fx/emit":{fire:3,smoke:.55,out:10,push:[0,6,0]},ends:time.now+.34,passable:!0}),e(`cdn/sfx-huge-deep-booming-explosion-rumbling-debris.mp3`,t,{gain:.8})}var a=`struct VertexOutput{at:vec3f,rgb:vec3f}
+fn vertex(v:VertexInput,k:Thing,i:u32)->VertexOutput{
+ var c:VertexOutput;let t=max(0.,camera.time-detonation_born(k));let h=hash(i,987u);let a=h.x*6.283;let u=vec3f(0.,1.,0.);let d=vec3f(cos(a),0.,sin(a));let f=1.-exp(-6.*t);var pos=d*f*(.5+4.3*h.y)+u*(.2+f*h.z*4.+t*t*(1.+h.w));var s=vec3f(.65+h.w)*f*(1.-smoothstep(.43,1.85,t));var col=mix(vec3f(7.,3.,.47),vec3f(4.,.24,.01),smoothstep(.06,.5,t+h.y*.22));col=mix(col,vec3f(.12,.085,.08)*h.z,smoothstep(.31,.88,t+h.x*.28));
+ if(i<240u){let b=f32(i)*.02618;pos=vec3f(cos(b),.012,sin(b))*18.*(1.-exp(-2.*t));s=vec3f(.53,.25,.53)*(1.-smoothstep(.4,1.36,t));col=vec3f(5.,2.1,.26);}
+ else if(i<620u){pos=d*t*(3.+h.y*10.)+u*t*(3.+h.z*9.-7.*t);s=vec3f(.06+.24*h.w)*(1.-smoothstep(.8,2.35,t));col=select(vec3f(4.,.65,.01),vec3f(.085,.048,.026),h.y>.67);}
+ else if(dot(camera.forward,d)<-.1){pos.y*=.28;s*=.54;}
+ c.at=toWorld(pos+v.at*s,k);c.rgb=col;return c;}
+fn fragment(c:VertexOutput)->vec4f{return vec4f(c.rgb*(.8+.2*c.normal.y),1.);}`;export{t as a,r as i,n,a as o,i as r,boom as t};

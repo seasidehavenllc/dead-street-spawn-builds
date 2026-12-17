@@ -1,0 +1,29 @@
+# "Dead Street: Survive the Horde" on the desktop (for Steam): Windows, macOS and Linux builds on every push
+# (Actions > Desktop > the run > Artifacts). Upload the Windows one to Steam with steam/app_build.vdf.
+name: Desktop
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, target: --win }
+          - { os: macos-latest, target: --mac }
+          - { os: ubuntu-latest, target: --linux }
+    runs-on: ${{ matrix.os }}
+    steps:
+      # a game's long file names (its models are named by their description) pass Windows' old 260-letter limit
+      - if: runner.os == 'Windows'
+        run: git config --system core.longpaths true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund
+      - run: npx electron-builder ${{ matrix.target }} dir --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dead-street-survive-the-horde-${{ matrix.os }}
+          path: release/*/
+          retention-days: 3

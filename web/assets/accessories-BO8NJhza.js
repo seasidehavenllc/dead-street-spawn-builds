@@ -1,0 +1,1 @@
+export{t as accessories}from"./accessories-CmeLHiGT.js";

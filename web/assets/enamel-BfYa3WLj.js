@@ -1,0 +1,1 @@
+export{t as enamel}from"./enamel-BwDbfa1A.js";

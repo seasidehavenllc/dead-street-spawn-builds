@@ -1,0 +1,1 @@
+var e=`vec3f`;export{e as schema};

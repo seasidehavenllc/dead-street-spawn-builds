@@ -1,0 +1,1 @@
+import"./rolldown-runtime-DJQ7bB_9.js";function badge(e,t){return`width:${t}px;height:${t}px;background:url(cdn/value.06cba21590dad64f6512b04d1c9c46ec1df6036878b6734047ce4076409907d4.png) ${e%4*100/3}% ${Math.floor(e/4)*100/3}% / 400% 400% no-repeat;pointer-events:none;`}export{badge as t};

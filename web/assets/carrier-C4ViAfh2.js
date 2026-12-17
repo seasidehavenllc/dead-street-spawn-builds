@@ -1,0 +1,1 @@
+export{t as carrier}from"./carrier-CABCcdjb.js";

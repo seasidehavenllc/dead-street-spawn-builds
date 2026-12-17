@@ -1,0 +1,96 @@
+# "Dead Street: Survive the Horde" for iOS on every push (Actions > iOS). With the App Store Connect key in this
+# repository's secrets (ASC_API_KEY_P8: the whole .p8 file, ASC_KEY_ID, ASC_ISSUER_ID, APPLE_TEAM_ID;
+# the updater copies them here when its own repository has them), it signs the app and sends it to
+# TestFlight. The app must exist once in App Store Connect (Apps > + > New App) with the bundle ID
+# in capacitor.config.json. Without the key it builds an unsigned .ipa (the run's Artifacts).
+# Mac machines count 10x against GitHub's free minutes for private repositories.
+name: iOS
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+    inputs:
+      mac:
+        description: "Which Mac: macos-15-intel (usually free at once) or macos-latest (newer, sometimes a long wait)"
+        type: choice
+        options: [macos-15-intel, macos-latest]
+        default: macos-15-intel
+concurrency: { group: ios }
+jobs:
+  ios:
+    runs-on: ${{ inputs.mac || 'macos-15-intel' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: maxim-lobanov/setup-xcode@v1
+        with: { xcode-version: latest-stable }
+      - run: npm install --no-audit --no-fund
+        env: { ELECTRON_SKIP_BINARY_DOWNLOAD: 1 }
+      - run: "[ -d ios ] || npx cap add ios"
+      - run: npx cap sync ios
+      - name: Touch belongs to the game
+        run: |
+          [ -f native/CapacitorView.swift ] && cp native/CapacitorView.swift ios/App/App/CapacitorView.swift
+          grep -q GameGlass ios/App/App/App.swift || sed -i '' 's/\.ignoresSafeArea()$/.ignoresSafeArea().modifier(GameGlass())/' ios/App/App/App.swift
+          grep -n GameGlass ios/App/App/App.swift
+      - name: App Store Connect key
+        env:
+          P8: ${{ secrets.ASC_API_KEY_P8 }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$P8" ] && [ -n "$KEY_ID" ] && [ -n "$ISSUER" ] && [ -n "$TEAM" ]; then
+            printf '%s\n' "$P8" > "$RUNNER_TEMP/AuthKey.p8"
+            { echo "SIGN=1"; echo "KEY_ID=$KEY_ID"; echo "ISSUER=$ISSUER"; echo "TEAM=$TEAM"; } >> "$GITHUB_ENV"
+          else
+            echo "No App Store Connect key here: building an unsigned app." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Version, build number and export compliance
+        run: |
+          plist=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" $plist 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" $plist
+          echo "VERSION=$(node -p "require('./package.json').version || '1.0.0'")" >> "$GITHUB_ENV"
+          # the build number: the date and time (yyddd hhmm), so it only grows, whichever repository builds it
+          echo "BUILD=$(date -u +%y%j%H%M)" >> "$GITHUB_ENV"
+      - name: Build (unsigned)
+        if: env.SIGN != '1'
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            MARKETING_VERSION=$VERSION CURRENT_PROJECT_VERSION=$BUILD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry dead-street-survive-the-horde-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        if: env.SIGN != '1'
+        with: { name: dead-street-survive-the-horde-ios, path: dead-street-survive-the-horde-unsigned.ipa, retention-days: 3 }
+      - name: Sign and send to TestFlight
+        if: env.SIGN == '1'
+        run: |
+          auth="-allowProvisioningUpdates -authenticationKeyPath $RUNNER_TEMP/AuthKey.p8 -authenticationKeyID $KEY_ID -authenticationKeyIssuerID $ISSUER"
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            DEVELOPMENT_TEAM=$TEAM MARKETING_VERSION=$VERSION CURRENT_PROJECT_VERSION=$BUILD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= archive
+          # signed only here, with the distribution certificate Apple keeps for the team (cloud signing),
+          # since each build machine is new and keeps no keys
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          if ! xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" $auth; then
+            id=$(node -p "require('./capacitor.config.json').appId")
+            echo "::error::Apple did not take the upload. "Error Downloading App Information" means App Store Connect has no app with this bundle ID yet: make it once in App Store Connect (Apps > + > New App) with bundle ID $id, then run this again."
+            exit 1
+          fi
+          echo "Sent build $VERSION ($BUILD) to App Store Connect. It shows in TestFlight once Apple has processed it (usually 5-30 minutes)." >> "$GITHUB_STEP_SUMMARY"

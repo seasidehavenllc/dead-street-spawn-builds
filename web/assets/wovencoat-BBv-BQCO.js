@@ -1,0 +1,3 @@
+import"./rolldown-runtime-DJQ7bB_9.js";import{E as e,T as t,d as n,n as r}from"./art-CD_w60Sf.js";import{i}from"./voxel-BsoliuA0.js";import"./corner-B2r1_CHd.js";import{a,n as o,o as s,r as c,s as l,t as u,u as d}from"./coat-CkE__kIy.js";var f={...s},p=!0,mesh=(e,t,r)=>r.avatar?.lies%16>8&&r[`avatar/lookcoat`]===void 0?a(e,t,r,n):(e.none?.(),0),m=e??t??`fn sdfPaint(c: VertexOutput) -> bool { return false; }
+fn waterDepths(c: VertexOutput) -> bool { return waterHulled(c); }
+`;export{r as attributes,u as detailRange,i as listed,o as local,c as lods,mesh,f as pipeline,l as schema,m as shader,p as stands,d as tables};

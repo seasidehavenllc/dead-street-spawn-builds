@@ -1,0 +1,49 @@
+{
+  "name": "dead-street",
+  "productName": "Dead Street",
+  "version": "1.4.0",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "desktop": "electron . --windowed",
+    "pack:win": "electron-builder --win dir",
+    "pack:linux": "electron-builder --linux dir",
+    "pack:mac": "electron-builder --mac dir",
+    "android": "npx cap add android 2>/dev/null; npx cap sync android && cd android && ./gradlew assembleDebug",
+    "android:release": "npx cap sync android && cd android && ./gradlew bundleRelease",
+    "ios": "npx cap add ios 2>/dev/null; npx cap sync ios && npx cap open ios",
+    "serve": "npx --yes serve web",
+    "rooms": "cd server && npm install && npm start"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.skooby.deadstreet",
+    "productName": "Dead Street",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**",
+      "web/**"
+    ],
+    "win": {
+      "target": "dir"
+    },
+    "linux": {
+      "target": "dir"
+    },
+    "mac": {
+      "target": "dir"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+export{t as briar}from"./briar-BOpVUyhc.js";

@@ -1,0 +1,1 @@
+import"./rolldown-runtime-DJQ7bB_9.js";var e=new Float64Array(3);function fore(t){let n=e[0],r=e[1],i=e[2],a=n*t.ux+r*t.uz,o=Math.abs(r*t.ux-n*t.uz),s=n*n+r*r,c=t.r+t.d+i;return!(a+i>0)||o-i>t.r||s>c*c?!1:t.d>0||s<=i*i||o<=i&&a>0||a*Math.sqrt(s-i*i)+o*i>t.most*s}export{fore as n,e as t};

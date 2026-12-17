@@ -1,0 +1,1 @@
+export{t as profile}from"./dossier-DFaJ7RI6.js";

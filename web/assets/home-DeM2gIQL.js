@@ -1,0 +1,1 @@
+export{t as home,n as tapped}from"./home-DohRmIfy.js";

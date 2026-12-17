@@ -1,0 +1,9 @@
+{
+ "maps": {
+  "basecolor": "maps/338715da21d1bc8639bf.png",
+  "normal": "maps/f0056f10fb89803e9fa3.png",
+  "roughness": "maps/3a66a4cc01bddebd91ff.png",
+  "metalness": "maps/7152f2b7daadf5ea0d83.png",
+  "height": "maps/3f60d8ab33a9ea68bc6a.png"
+ }
+}
