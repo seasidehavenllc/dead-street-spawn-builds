@@ -16,8 +16,6 @@ jobs:
         env: { ELECTRON_SKIP_BINARY_DOWNLOAD: 1 }
       - run: "[ -d android ] || npx cap add android"
       - run: npx cap sync android
-      # a game played sideways holds the glass sideways
-      - run: grep -q screenOrientation android/app/src/main/AndroidManifest.xml || sed -i 's/<activity /<activity android:screenOrientation="sensorLandscape" /' android/app/src/main/AndroidManifest.xml
       - run: cd android && ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
