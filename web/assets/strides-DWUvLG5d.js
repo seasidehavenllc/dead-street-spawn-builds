@@ -1,0 +1,29 @@
+import"./rolldown-runtime-DJQ7bB_9.js";import{F as e,R as t,l as n,s as r}from"./motion-DyYrFDZR.js";import{t as i}from"./places-IgJ3w3Iy.js";const a=.6,o=3600/a,s=65535,c=.3,bytesOf=e=>new Uint8Array(u.rows.buffer,4*(e+4),60),l=/* @__PURE__ */ new Map,u=i(19,(e,t,r)=>{let i=l.get(e);t[r]=s,t[r+1]=i?.by??n(e),i!==void 0&&(t[r]|=i.m+1<<16,bytesOf(r).set(i.is))},e=>{d.motionStrode=e}),d={motionStrode:u.rows};t(e=>u.at(e),e=>u.goes(e));const told=()=>{let t=[],r=(Math.floor(time.now/a)+1)%o,still=t=>n(t)!==void 0&&e(t);for(let[e,i]of u.of){let a=i*19,c=u.rows[a]&s,l=bytesOf(a).slice(),d=c===s?60:Math.min((r-c+o)%o,60),f=c===s?0:l[c%60],p=f>=128&&n(e)!==void 0,m=still(e);if(d!==60||m||p){if(m||p)for(let e=0;e<d;e++)l[(r-e+o)%60]=p?Math.min(f+(d-e)*2,255):255;t.push([e,u.rows[a+1],m||p?r:c,l])}}for(let e of having(`motion/body`))!u.of.has(e)&&e.motion.body.said!==0&&still(e)&&t.push([e,e.motion.body.first,r,(/* @__PURE__ */ new Uint8Array(60)).fill(255)]);return t},f={of:`motion/body`,names:()=>u.home(told),named(e){for(let[t,n,r,i]of e)l.has(t)||(l.set(t,{by:n,m:r,is:i}),u.anew(t))},takes(){l.clear(),u.plays()}},p=[{label:`body strides`,shader:`motionStriding`,count:()=>u.rows[0]===1||time.now<r.went+2*a?r.stirs:0,awake:`motionAwake`,ahead:`wake`}],m=`
+var<storage, read> motionData: array<u32>;
+var<storage, read_write> motionSaid: array<vec4f>;
+var<storage, read_write> motionStrode: array<u32>;
+fn motionStriding(i: u32) {
+  if (i >= motionStirs_count()) { return; } let s = motionStirs_k(i); let at = u32(motion_stirs_strode(s)) * 19u; let k = motion_stirs_body(s); if (at == 0u || !has(k)) { return; }
+  let turn = camera.time / ${a} + fract(f32(motionStrode[at + 1u] % 8191u) * 0.618034); let m = u32(turn) % ${o}u; let word = motionStrode[at]; let was = word & ${s}u; if (m == was) { return; } let lays = motionStrode[0] == 1u; if (!lays) { motionStrode[at] = (word & 0xffff0000u) | m; }
+  let byte = at + 4u + (m % 60u) / 4u; let bits = 8u * (m % 4u); let told = (motionStrode[byte] >> bits) & 255u;
+  // (a turn with no pass tells nothing, but of who stood at the last: none went since, and one that lies still stands too. One come to from elsewhere than the turn before it, a first, began it is not known when: it is not told)
+  let gap = select((m + ${o}u - was) % ${o}u, 60u, was == ${s}u); var stood = 0u; if (!lays && was != ${s}u) { stood = (motionStrode[at + 4u + (was % 60u) / 4u] >> (8u * (was % 4u))) & 255u; stood = select(0u, stood, stood >= 128u); }
+  if (!lays) { let lies = u32(motion_stirs_lies(s)) != 0u; for (var j = 0u; j < min(gap, 60u); j++) { let n = (m + ${o}u - j) % 60u; let w = at + 4u + n / 4u; motionStrode[w] = (motionStrode[w] & ~(255u << (8u * (n % 4u)))) | (select(0u, min(stood + (gap - j) * 2u, 255u), stood != 0u && (j != 0u || lies)) << (8u * (n % 4u))); } if (lies) { return; } }
+  let live = u32(motion_stirs_live(s)); let said = u32(motion_body_said(k)); let R = motionRig(k); if (live == 0u || said == 0u || R == 0u || (!lays && gap != 1u && stood == 0u)) { return; }
+  // (one out of view is unposed, and as it is seen again begins anew)
+  let limbs = motionData[R + 2u]; let own = said + 2u + 2u * (motionData[R] + limbs); if (abs(motionSince(motionSaid[own].w)) > 0.1) { return; } var legs = false; for (var j = 0u; j < limbs; j++) { legs |= motionData[motionData[R + 6u] + 8u * j + 3u] == 1u; }
+  var rest = motionSaid[said].z; if (live != 1u) { rest = select(0.0, max(motionSince(motionSaid[own + 3u].w), 1.0e-3), motionSaid[own + 1u].z == 1.0); }
+  let row = own + select(2u, 3u, live == 1u); let part = select(2u, 0u, live == 1u); let x = 0.5 * motionSaid[row][part]; let goes = select(motionSaid[own + 6u].y, fract(x), legs);
+  if (lays) {
+    // (WHAT IS AS NEAR AS A BYTE TELLS STANDS AS IT IS: laid, it would shake by what the byte leaves out. The last byte of a stand is that and longer)
+    // (A TURN IS LAID AT ITS SECOND FRAME, wherever it was come to from: how fast it goes is known by then, by its own clock, and so how far it went since the mark its byte is of. Laid as that byte alone tells, and not before a turn was seen to begin, a second gone to had up to 0.6 s of another stride ahead of it, and feet that stood by that one. And no turn is laid while they stand where they went, or go where they stood: whoever walked as a record begins is seen to a frame or two behind it)
+    let since = camera.time - bitcast<f32>(motionStrode[at + 2u]); let went = fract(goes - bitcast<f32>(motionStrode[at + 3u]) + 0.01) - 0.01; let tells = (word >> 16u) != 0u && ((word >> 16u) + 5999u - m) % ${o}u < 60u && told != 0u;
+    if (tells && ((told >= 128u) != (rest > 0.0) || !(since > 0.0 && since <= ${a/2}))) { motionStrode[at + 2u] = bitcast<u32>(camera.time); motionStrode[at + 3u] = bitcast<u32>(goes); return; }
+    motionStrode[at] = (word & 0xffff0000u) | m; if (!tells) { return; } let age = fract(turn) * ${a};
+    if (told >= 128u) { let to = (f32(told - 128u) + 0.5) * ${c} + age; if (rest > 0.0 && (to - rest > ${c} || (rest - to > ${c} && told != 255u))) { if (live == 1u) { motionSaid[said].z = to; } else { motionSaid[own + 3u].w = camera.time - to; } } }
+    else if (told != 0u && rest == 0.0) { let to = fract((f32(told) - 0.5) / 127.0 + age * went / since); if (abs(fract(to - goes + 0.5) - 0.5) > 1.0 / 127.0) { if (legs) { motionSaid[row][part] = 2.0 * (floor(x) + to); } else { motionSaid[own + 6u].y = to; } } }
+    return;
+  }
+  motionStrode[byte] |= select(1u + min(u32(127.0 * goes), 126u), 128u + min(u32(rest / ${c}), 127u), rest > 0.0) << bits;
+}
+`;export{d as buffers,f as kept,p as passes,m as shader};
