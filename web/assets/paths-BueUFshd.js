@@ -1,0 +1,1 @@
+export{t as pathOf}from"./paths-B48ZQtIv.js";

@@ -1,1 +1,0 @@
-export{t as pathOf}from"./paths-B_IRVRyT.js";

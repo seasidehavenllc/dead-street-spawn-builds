@@ -1,0 +1,1 @@
+export{t as accessories}from"./accessories-DDToIu-o.js";

@@ -1,3 +1,0 @@
-import"./rolldown-runtime-DJQ7bB_9.js";import{n as e}from"./larger-Cx2dqshc.js";var t={n:0,rows:0,lifted(){}},n=new Float32Array(64),r=new Float32Array(64),i={liquidFloats:n,liquidLifts:r};function lengthens(t,a){t>n.length&&(n=i.liquidFloats=e(n,t)),a>r.length&&(r=i.liquidLifts=e(r,a))}var a=[`liquidLifted_`],o=`
-fn liquidLifted_(at: vec3f, k: Thing) -> vec3f { return at; }
-`;export{r as a,n as i,t as n,a as o,lengthens as r,o as s,i as t};

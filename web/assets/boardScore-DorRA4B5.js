@@ -1,0 +1,1 @@
+import"./rolldown-runtime-DBHOpjJR.js";var e={board:`text`,value:`u32`,done:`bool`,error:`text`},t={score:!0};function step(e){e.boardScore.done&&destroy(e)}export{t as job,e as schema,step};

@@ -1,1 +1,0 @@
-import"./rolldown-runtime-DJQ7bB_9.js";var e=0x8000000,grown=(t,n,r=t.length)=>{let i=e/t.BYTES_PER_ELEMENT,a=Math.max(n,Math.ceil(1.5*r))+63&-64;return n>i?a:Math.min(a,i)},larger=(e,t)=>{let n=new e.constructor(grown(e,t));return n.set(e),n.begins=e.length,n};export{larger as n,grown as t};

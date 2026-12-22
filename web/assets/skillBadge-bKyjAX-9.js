@@ -1,1 +1,0 @@
-export{t as badge}from"./skillBadge-C0ZWlK4M.js";

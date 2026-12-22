@@ -1,1 +1,0 @@
-export{t as ALIVE,n as FOOT,r as HUNG,i as KEPT,a as buffers,o as found,s as hands,c as hears,l as listed,u as shader,d as standing,f as tallOf,p as trods}from"./goes-DTz3HtrJ.js";

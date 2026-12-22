@@ -1,0 +1,4 @@
+import{t as e}from"./box-6xYW6mbE.js";var t={born:`time`},n=480,r=27,i=`none`,a=`struct VertexOutput{at:vec3f,tone:vec3f}
+fn vertex(v:VertexInput,k:Thing,i:u32)->VertexOutput{
+var c:VertexOutput;let a=f32(i%120u)*.05236;let h=hash(i,537u);let t=camera.time-tide_born(k);let r=select(9.-5.8*t,(t-2.)*8.,t>1.55);let y=select(.09,.18+.57*h.z,t>1.55);let dir=vec3f(sin(a),0.,cos(a));c.at=toWorld(dir*(r+h.y*.65)+vec3f(0.,y,0.)+v.at*vec3f(.42,y*1.9,.42),k);if(t>1.49&&t<2.){c.at.y-=4.;}c.tone=mix(vec3f(.009,.23,.28),vec3f(.55,.97,1.),h.z*h.z);return c;}
+fn fragment(c:VertexOutput)->Lit{return Lit(c.tone,c.at,c.normal,.21,0.,c.tone*.3);}`;export{r as bounds,n as instances,e as mesh,i as pointerEvents,t as schema,a as shader};

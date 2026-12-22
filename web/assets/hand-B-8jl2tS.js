@@ -1,0 +1,1 @@
+import{i as e}from"./fingers-Jt3TLrmB.js";import{a as t,i as n,n as r,o as i,r as a,s as o,t as s}from"./hand-CDtKpUaC.js";export{e as FINGERS,s as HAND,r as JOINTS,a as boneOf,n as buffers,t as shader,i as takesHand,o as turnsOf};

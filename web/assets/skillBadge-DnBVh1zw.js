@@ -1,0 +1,1 @@
+export{t as badge}from"./skillBadge-ClCIKsxn.js";

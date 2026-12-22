@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "basedOnSpecVersion": 1157,
+  "updatedAt": "2026-12-17T03:08:50.660Z",
+  "summary": "Dead Street: Survive the Horde is a third-person survival shooter with 100 street stages in continuous space 1, authored maps reused for later stages, and persistent per-player route and loadout state. Combat, route, interfaces and wardrobe remain; house doors now define a temporary indoor shelter where zeds break off and burrow back to their own spawn positions until the player exits.",
+  "scriptPaths": [],
+  "places": [
+    "space 1 - Street 1, Zed City, begins at z 37.48 and runs toward Split Jaw; avenue.yml, verge.yml, farbank.yml, wasteland.yml and zed.yml place terrain, scenery and residents.",
+    "space 1 - Street 2, Midway, continues near z -154; midway.yml, fairDead.yml and fairSolids.yml define the fairground, collision and Ringmaster encounter.",
+    "space 1 - Streets 3–10 reuse authored Frostbite Pass, Deadwater Docks, Moonfall, Ember Forge, Last Whistle, Blackwater Bayou, Dead Reckoning and Dead Man’s Reef maps, with street-specific scenery and boss data files.",
+    "space 1 - Streets 11–15 replay earlier settings with separate completion/checkpoint state: repeat pass, rematch arena, fog town, violet moon and white fair maps and their Dead data files.",
+    "space 1 - Stages 16–100 use tour.js to replay mapped streets [3,4,5,6,7,8,9,10,13,15] at startsAt positions; tourSky.js and squall.js provide tour weather.",
+    "All numbered routes occupy continuous space 1; street yml blocks anchor scenery, collision, shops, hazards, zeds and bosses along z. Later stages reuse maps rather than new spaces.",
+    "Street interiors and kiosks reuse house, door, supply and wallet systems; home, missions, rankings and profiles are screen interfaces, not separate places. Leaderboard visitor operators appear on their saved street positions."
+  ],
+  "roots": [
+    "world.yml - world tools in order: lib/land, lib/light, lib/sky, follow, horde, lib/sound.",
+    "you.yml - per-player operator in space 1; attaches avatar, walk, fieldMenu, practice, sparring, wallet, rankings, journal, instinct, streetSave, sidearm, closet, motion/move and physics/body properties.",
+    "home.js and fieldMenu.js - home screen and navigation into play, missions, rankings, profile, loadout, operators, settings, cash Store and Field Sets.",
+    "kitScreen.js - loadout root composing weapon/attachment selection, upgradeMenu.js and the active/passive ability menu in instinct.js.",
+    "eye.js and follow.js - local view state and camera framing; eye.js resumes an eligible saved route on entry, and follow.js frames the player or portrait/visitor camera.",
+    "land/ground.js, look.js and sun.yml - terrain, street appearance and lighting; tourSky.js and squall.js add tour skies and rain.",
+    "Street yml data sets - authored scenery, collision, shops and zed/boss anchors; streetSave.js and tour.js control route identity and replay maps."
+  ],
+  "shared": [
+    "wallet.js, rounds.js and chime.js - per-player cash, XP, purchases, ammo and feedback; wallet exports shopping and rewardZed.",
+    "cashShop.js and world.config.yaml - repeatable $10,000/$25,000/$60,000 Spoins cash products; cashShop settles owned purchases into wallet.cash and receipts.",
+    "boosts.js, rankScale.js and unlocks.js - upgrade ranks/effects, price scaling, health cap and level/unlock thresholds; boosts.js imports retreat.safe for indoor healing protection.",
+    "retreat.js - safe shelter detection and zed withdrawal/burial; imported by horde.js, practice.js and boosts.js.",
+    "prizes.js, prizeMenu.js and upgradeMenu.js - combat drops, kill rewards and upgrade views; prizes.tick updates timed boosts and calls powerHalo.aura.",
+    "streetSave.js and tour.js - per-player route/checkpoint/clear state and shared route order, names, starts and weather selection; resumeStreet restores the saved road position.",
+    "rankings.js, boardScore.js, readRanks.js, sendRecord.js, standings.js, visitor.js and database.sql - score submission, persistent distance/cash/kills records, leaderboard cards and in-world visitor models.",
+    "journal.js, medalList.js, missionBook.js, award.js and trophies/ds*.json - daily/weekly/monthly mission progress, medals and achievement awards; 100 trophy JSON files provide voxel art."
+  ],
+  "notableExports": [
+    "world.yml - tools list; you.yml - per-player operator data including journal and instinct.",
+    "home.js - home, tapped; fieldMenu.js - navigation/settings schema and paused state; eye.js - schema, starts, step, local; follow.js - camera handler.",
+    "wallet.js - schema, shopping, rewardZed; cashShop.js - settleCash, packList, balance, packArt; boosts.js - names, gain, rank, bonusAt, boost, cap, mend, suffer, shelter.",
+    "streetSave.js - per-player route/checkpoint fields and progress, recordPoint, canResume, nextRun, resumeStreet; tour.js - startsAt, course, titles, skies, weather, nextMap.",
+    "sparring.js - combatant schema/step; horde.js - world step and zed orchestration; practice.js - shooting, melee and damage; hotbar.js - combat HUD; sidearm.js - weapon state/step.",
+    "streetCast.js - text schema, residents; visitor.js - schema, local, snapshot, visit; wheelRide.js - schema, bounds, step, mesh.",
+    "retreat.js - safe, withdraw, returnToHunt; zedRoute.js - updateEntry, outside, goal, advance, blocked, retreatEdge; oakDoor.js - schema, bounds, shader, mesh, step.",
+    "avatar/art.js - voxel exports, vertex attributes and posed shader; avatar/net.js - MeshX, Maker, made, drawn; avatar/doll.js - doll, toned."
+  ],
+  "ownership": [
+    "walk.js - writes motion/move x, z, vy and player gait/side-step/roll state; applies boost and passive movement and keeps players within road/crossing and street barriers.",
+    "sparring.js - owns combatant hp, wounds, limb loss, hit/recovery, pose, buried/retreat and boss fields; steps damage and recovery.",
+    "horde.js - orchestrates zed movement/attacks and emergence; updates open-building entry, withdraws zeds while shelter is active, and invokes skill casting, street progress, resident selection and prize ticking.",
+    "oakDoor.js - owns each door's opening/amount state and the OPEN/CLOSE DOOR or AIRLOCK prompt; animates its mesh and switches the prompt at the threshold.",
+    "retreat.js - reads player and door state for safe(p); withdraw(t,dt) writes zed retreat, den, buried, movement/attack pose, sink and at, and spawns temporary graveSoil at burrow start.",
+    "streetCast.js - residents(p,inMenu) selects one nearby, matching-street resident at a time and adds/removes its avatar property; rate-limits appearances and reduces the crowd while menus are open.",
+    "streetSave.js - owns per-player route, stage, street, completion and checkpoint fields; progresses crossings and completion.",
+    "wallet.js - owns per-player cash, earned, slain, checkpoint, kits, packs, XP, ranks, timers, house cooldowns, shield/wind, regeneration and cash-shop receipts."
+  ],
+  "flows": [
+    "you.yml attaches walk and motion/move → walk.js reads player controls, sparring, boosts and instinct → writes motion/move x/z/vy → lib/motion/move moves the body.",
+    "walk.js imports roadBounds.narrow/barrier → clamps player sides and route barriers; prizes.js uses the same helpers to keep drops inside the active route.",
+    "home.js tapped(index) → fieldMenu.js routes screens and composes wardrobe.js, kitScreen.js, upgrades, pause/settings, profile, rankings and Store/Field Sets.",
+    "fieldMenu.js Home Continue/Restart → streetSave.resumeStreet → restores player position to saved street/checkpoint; eye.js also calls resumeStreet on initial entry when saved street/best exceeds 1.",
+    "fieldMenu.js loadout → kitScreen.js; kitScreen.js calls instinct.prepare/abilityMenu and shows skillBadge icons → per-player instinct.pick/one/ranks and selected ability state.",
+    "fieldMenu.js calls cashShop.settleCash and packList/packArt → owned cash product IDs update wallet.receipts and wallet.cash; Store opens spawn:buy products and links to Field Sets.",
+    "horde.js calls skillCast.cast → reads instinct pick/charge/use and talents.costs, consumes charge and applies active ability effects to player/zeds; cast uses talentFx.fx/blaze, boosts.mend, wallet.rewardZed and zedRoute helpers.",
+    "horde.js calls zedRoute.updateEntry(p) → open oakDoor.amount and player position set the occupied doorway; zedRoute.goal/advance/outside/blocked route zeds through the entry without treating the house as a street obstacle.",
+    "horde.js calls retreat.safe(p) → retreat.js detects a living player inside the threshold of a shut door; while safe, horde calls retreat.withdraw(t,dt) so zeds sink at their den/origin and stop attacking; on exit returnToHunt resumes them.",
+    "oakDoor.js toggles oakDoor.opening from the OPEN/CLOSE prompt and animates amount → retreat.safe and zedRoute.updateEntry use amount thresholds to determine shelter and accessible entry.",
+    "practice.js nearestZed, shooting and strike call retreat.safe → no nearby target, firearm target or melee strike while the player is sheltered; boosts.js also gates indoor health regeneration on retreat.safe.",
+    "standings.js calls visitor.snapshot/visit → snapshot records route, outfit and equipped sidearm; visit resolves stage-to-map/checkpoint through tour.startsAt/nextMap and spawns the visitor's grounded avatar and weapon at that road location."
+  ],
+  "behaviorFamilies": [
+    "people/*.json, roster.js, closet.js, avatar/frame.js and avatar/streetwear.js - operator faces/bodies and per-operator wardrobe vary by person/outfit; resident cast files provide street-specific zeds, while streetwear series IDs select occupants.",
+    "rack.js, wardrobe.js and patterns.js - fitted apparel varies by category, item, pattern and selected operator; unlocks.js gates clothing and rack composes avatar.wears.",
+    "fieldMenu.js, kitScreen.js, selections.js, perks.js and unlocks.js - weapons/attachments vary by gun, slot and level, with corresponding bonuses and visual mods.",
+    "avatar/doll.js, avatar/frame.js and the remaining avatar/accessories.js, carrier.js, edition.js, enamel.js, fieldCasts.js, held.js and specials.js - voxel rig and garment details vary by outfit, gear, pose and character damage.",
+    "avatar/art.js and avatar/mold.js - local custom voxel mesh/shader and cast-body path depend on lib/avatar/voxel, lib/avatar/corner and lib/avatar/person exports; the corresponding local avatar/person.js and avatar/voxel.js files are absent.",
+    "sidearm.js and hotbar.js - weapon slots vary by selection, aim/draw, shoulder side and third-person view; boosts.js modifies ammo, fire rate, damage, criticals and movement.",
+    "instinct.js and talents.js - 16 named abilities vary in active/passive role, unlock gates, rank and effects; skillCast.js presents charge icons and talentFx.js renders themed attacks, impacts and defenses.",
+    "Street yml property meshes vary road, fairground, snow, harbor, lunar, forge, stadium, bayou, rail and reef settings; tour.js reuses maps for stages 16–100 with weather variation."
+  ],
+  "probableOrphans": [
+    "zedTemplates.txt",
+    "avatar/net.js"
+  ],
+  "migrationNotes": [
+    "Keep world.yml tool order: lib/land → lib/light → lib/sky → follow → horde → lib/sound; horde.js owns zed orchestration, attacks/emergence, rewards and street progress, and calls residents after the camera is ready.",
+    "All routes remain in meters in space 1. startsAt in tour.js anchors original streets; preserve 190m completed-leg distance and four-area/checkpoint math across streetSave.js, walk.js and HUD.",
+    "streetSave.street is physical map identity; streetSave.stage distinguishes stages 16–100. tour.js course is [3,4,5,6,7,8,9,10,13,15], weather maps separately; resumeStreet positions player by saved street and best checkpoint.",
+    "visitor.js accepts legacy 15-number leaderboard cards and current 26-number cards; preserve the ordering of route/checkpoint, wardrobe, series, sidearm and mod values when changing snapshot/visit.",
+    "House shelter couples oakDoor.amount, retreat.safe, horde withdrawal, practice target filters and boosts healing; keep the threshold at x=-8.43, door center at door.at.z-.635, and the shared 0.83 closed/open cutoffs coordinated with zedRoute entry bounds.",
+    "you.yml still attaches motion/move and physics/body; walk.js delegates to lib/motion/move, so preserve the property data and library coupling even though the ejected local implementations are gone. sidearm.step also returns until the player's walk property exists."
+  ],
+  "basedOnManifest": "9820024e78eb8d5087a8ab01693df8fa1a47a37aa774649b217dcf04ea653de4"
+}

@@ -1,0 +1,1 @@
+import"./rolldown-runtime-DBHOpjJR.js";var e=`bool`;function step(e){let t=time.now+e.at.z;mainCamera&&Math.abs(mainCamera.at.z-e.at.z)<28&&(e[`light/lamp`].intensity=23+4*Math.sin(t*14)+3*Math.sin(t*26.7)+2*Math.sin(7*t))}export{e as schema,step};

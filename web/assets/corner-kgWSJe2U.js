@@ -1,1 +1,0 @@
-export{t as MIRRORS,n as SENDS,r as attributes,i as listed,a as shader}from"./corner-B2r1_CHd.js";

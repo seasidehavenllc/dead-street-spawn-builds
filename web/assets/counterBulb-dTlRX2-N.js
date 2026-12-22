@@ -1,1 +1,0 @@
-import"./rolldown-runtime-DJQ7bB_9.js";var e=`u8`;function step(e,t){let n=e.counterBulb,r=time.now+n*1.71,i=r%(3.34+n*.53),a=Math.sin(r*39)*Math.sin(r*17),o=i<.11||i>.19&&i<.26||i>1.88&&i<1.96,s=e[`light/lamp`],c=(n===3?14:10)*(o?.21:.98+.07*a);Math.abs(s.intensity-c)>.25&&(s.intensity=c)}export{e as schema,step};

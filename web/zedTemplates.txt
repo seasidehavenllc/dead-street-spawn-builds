@@ -1,0 +1,126 @@
+chefZed:
+  at: [1, -1.37, .9, 32.55]
+  size: [.6,1.8,.6]
+  rotation: [0,3.1,0]
+  sparring: {missing: 48, hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/chef.json}
+copZed:
+  at: [1, -.47, .9, 32.57]
+  size: [.6,1.8,.6]
+  rotation: [0,2.98,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/cop.json}
+nurseZed:
+  at: [1, .44, .9, 32.55]
+  size: [.6,1.8,.6]
+  rotation: [0,2.8,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/nurse.json}
+chefRear0_2:
+  at: [1, -1.37, .9, 31.20]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/chefRow1.json}
+chefRear1_1:
+  at: [1, -1.37, .9, 29.85]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {missing: 64, hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/chefRow2.json}
+chefRear1_4:
+  at: [1, -1.37, .9, 28.50]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {missing: 4, holdPose: true, hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/chefRow3.json}
+chefRear2_0:
+  at: [1, -1.37, .9, 27.15]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/chefRow4.json}
+copRear0_0:
+  at: [1, -0.47, .9, 31.20]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/copRow1.json}
+copRear0_3:
+  at: [1, -0.47, .9, 29.85]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/copRow2.json}
+copRear1_2:
+  at: [1, -0.47, .9, 28.50]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {missing: 4, holdPose: true, hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/copRow3.json}
+copRear2_2:
+  at: [1, -0.47, .9, 27.15]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/copRow4.json}
+nurseRear0_1:
+  at: [1, 0.44, .9, 31.20]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/nurseRow1.json}
+nurseRear1_0:
+  at: [1, 0.44, .9, 29.85]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/nurseRow2.json}
+nurseRear1_3:
+  at: [1, 0.44, .9, 28.50]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {missing: 4, holdPose: true, hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/nurseRow3.json}
+nurseRear2_1:
+  at: [1, 0.44, .9, 27.15]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/nurseRow4.json}
+chefRow5:
+  at: [1, -1.37, .9, 25.80]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/chefRow5.json}
+copRow5:
+  at: [1, -0.47, .9, 25.80]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/copRow5.json}
+nurseRow5:
+  at: [1, 0.44, .9, 25.80]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/nurseRow5.json}
+chefRow6:
+  at: [1, -1.37, .9, 24.45]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {missing: 64, hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/chefRow6.json}
+copRow6:
+  at: [1, -0.47, .9, 24.45]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {missing: 64, hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/copRow6.json}
+nurseRow6:
+  at: [1, 0.44, .9, 24.45]
+  size: [.6,1.8,.6]
+  rotation: [0,3.14159,0]
+  sparring: {missing: 64, hp: 100, dressed: true, scaled: true}
+  avatar: {person: people/nurseRow6.json}

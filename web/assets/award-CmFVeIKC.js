@@ -1,1 +1,0 @@
-import"./rolldown-runtime-DJQ7bB_9.js";var e={name:`text`,step:`u32`,done:`bool`,error:`text`},t={milestone:!0};function step(e){e.award.done&&destroy(e)}export{t as job,e as schema,step};
