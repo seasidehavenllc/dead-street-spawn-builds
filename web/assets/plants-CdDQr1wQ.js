@@ -1,4 +1,4 @@
-import"./rolldown-runtime-DJQ7bB_9.js";import{AT as e,s as t}from"./motion-B1SslbrT.js";import{ot as n,z as r}from"./people-worker-ovTFp0e_.js";const i=r>0?[{label:`people stand`,shader:`avatarPlants`,count:()=>t.stirs,awake:`motionAwake`,ahead:!0}]:[],a=.006,o=.1,s=`
+import"./rolldown-runtime-DJQ7bB_9.js";import{AT as e,s as t}from"./motion-wYgofBga.js";import{ot as n,z as r}from"./people-worker-DL95hYNf.js";const i=r>0?[{label:`people stand`,shader:`avatarPlants`,count:()=>t.stirs,awake:`motionAwake`,ahead:!0}]:[],a=.006,o=.1,s=`
 var<storage, read> motionData: array<u32>;
 var<storage, read_write> motionSaid: array<vec4f>;
 var<storage, read_write> skeletons: array<vec4f>;
