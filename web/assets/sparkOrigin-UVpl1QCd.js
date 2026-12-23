@@ -1,0 +1,1 @@
+export{t as sparkOrigin}from"./sparkOrigin-DKJkCgnd.js";

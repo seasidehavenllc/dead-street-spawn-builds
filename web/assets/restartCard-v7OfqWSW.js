@@ -1,1 +1,0 @@
-export{t as restartCard}from"./restartCard-B0szcnKe.js";

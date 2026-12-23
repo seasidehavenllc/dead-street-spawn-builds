@@ -1,1 +1,0 @@
-export{t as art,n as atlas,r as credit,i as tick,a as titles}from"./prizes-CGFbzde4.js";

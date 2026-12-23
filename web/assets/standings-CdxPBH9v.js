@@ -1,0 +1,1 @@
+export{t as standings}from"./standings-C6U2ULHk.js";

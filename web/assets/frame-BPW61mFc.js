@@ -1,1 +1,0 @@
-export{t as fittedFrame}from"./frame-Dk5b9poM.js";

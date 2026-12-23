@@ -1,0 +1,1 @@
+export{t as profile}from"./dossier-CwS_sCpS.js";

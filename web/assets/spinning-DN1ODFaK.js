@@ -1,0 +1,1 @@
+export{t as LIDS,n as lid,r as shader}from"./spinning-5g_bPF0Q.js";

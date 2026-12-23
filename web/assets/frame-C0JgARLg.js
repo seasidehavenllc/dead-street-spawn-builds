@@ -1,0 +1,1 @@
+export{t as fittedFrame}from"./frame-f501-yWM.js";

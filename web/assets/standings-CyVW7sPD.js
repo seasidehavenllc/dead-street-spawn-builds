@@ -1,1 +1,0 @@
-export{t as standings}from"./standings-1SFa4WNs.js";
